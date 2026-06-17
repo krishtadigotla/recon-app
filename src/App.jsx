@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 
 // ─── DESIGN TOKENS ───────────────────────────────────────────────────────────
 const C = {
@@ -25,14 +25,14 @@ const C = {
 
 // ─── MOCK DATA ────────────────────────────────────────────────────────────────
 const mockOpportunities = [
-  { id:1, title:"Neural Correlates of Decision Making", professor:"Dr. Sarah Chen", lab:"Cognitive Neuroscience Lab", school:"MIT", field:"Neuroscience", location:"In-Person", deadline:"June 15, 2025", spots:2, description:"Investigate how the prefrontal cortex encodes value-based decisions using fMRI and EEG. Students assist in data collection, preprocessing, and analysis pipelines.", skills:["Python","MATLAB","Statistics"], remote:false },
-  { id:2, title:"Large Language Model Alignment", professor:"Dr. James Park", lab:"AI Safety Research Group", school:"Stanford", field:"Artificial Intelligence", location:"Remote", deadline:"June 20, 2025", spots:3, description:"Research on alignment techniques for frontier language models. Work involves red-teaming, RLHF pipelines, and interpretability analysis.", skills:["Python","PyTorch","ML"], remote:true },
-  { id:3, title:"CRISPR Gene Editing in Cancer Cells", professor:"Dr. Maria Rodriguez", lab:"Biomedical Genomics Lab", school:"Johns Hopkins", field:"Cancer Biology", location:"In-Person", deadline:"July 1, 2025", spots:1, description:"Apply CRISPR-Cas9 to identify tumor suppressor genes in glioblastoma cell lines. Training provided for all wet-lab techniques.", skills:["Biology","Lab Techniques","Data Analysis"], remote:false },
-  { id:4, title:"Climate Economics & Carbon Pricing", professor:"Dr. Alex Thompson", lab:"Environmental Policy Lab", school:"Yale", field:"Economics", location:"Remote", deadline:"June 30, 2025", spots:4, description:"Model the economic impacts of carbon pricing mechanisms across sectors. Uses econometric models and policy simulation frameworks.", skills:["R","Stata","Economics"], remote:true },
-  { id:5, title:"Mental Health in College Students", professor:"Dr. Priya Sharma", lab:"Clinical Psychology Lab", school:"UCLA", field:"Psychology", location:"Hybrid", deadline:"July 10, 2025", spots:2, description:"Longitudinal study on anxiety and depression prevalence among undergraduates. IRB-approved survey research with statistical analysis.", skills:["SPSS","Survey Design","Statistics"], remote:false },
-  { id:6, title:"mRNA Vaccine Delivery Systems", professor:"Dr. Robert Kim", lab:"Drug Delivery Lab", school:"Harvard", field:"Biomedical Engineering", location:"In-Person", deadline:"June 25, 2025", spots:2, description:"Design and test lipid nanoparticle formulations for improved mRNA delivery efficiency. Hands-on lab experience with cell culture systems.", skills:["Chemistry","Biology","Lab Work"], remote:false },
-  { id:7, title:"Urban Air Quality Monitoring", professor:"Dr. Lisa Wang", lab:"Environmental Health Lab", school:"Columbia", field:"Public Health", location:"Hybrid", deadline:"July 5, 2025", spots:3, description:"Deploy IoT sensor networks across NYC to track PM2.5 and NO2 concentrations. Covers data pipeline development and spatial analysis.", skills:["Python","GIS","Data Science"], remote:false },
-  { id:8, title:"Quantum Computing Algorithms", professor:"Dr. Michael Foster", lab:"Quantum Information Lab", school:"Caltech", field:"Computer Science", location:"Remote", deadline:"June 18, 2025", spots:2, description:"Develop and benchmark quantum algorithms for optimization problems using Qiskit and PennyLane. Background in linear algebra required.", skills:["Python","Qiskit","Linear Algebra"], remote:true },
+  { id:1, title:"Neural Correlates of Decision Making", professor:"Dr. Sarah Chen", lab:"Cognitive Neuroscience Lab", school:"MIT", field:"Neuroscience", location:"In-Person", deadline:"Fall 2026", spots:2, description:"Investigate how the prefrontal cortex encodes value-based decisions using fMRI and EEG. Students assist in data collection, preprocessing, and analysis pipelines.", skills:["Python","MATLAB","Statistics"], remote:false },
+  { id:2, title:"Large Language Model Alignment", professor:"Dr. James Park", lab:"AI Safety Research Group", school:"Stanford", field:"Artificial Intelligence", location:"Remote", deadline:"Applications reviewed on a rolling basis", spots:3, description:"Research on alignment techniques for frontier language models. Work involves red-teaming, RLHF pipelines, and interpretability analysis.", skills:["Python","PyTorch","ML"], remote:true },
+  { id:3, title:"CRISPR Gene Editing in Cancer Cells", professor:"Dr. Maria Rodriguez", lab:"Biomedical Genomics Lab", school:"Johns Hopkins", field:"Cancer Biology", location:"In-Person", deadline:"Spring 2027", spots:1, description:"Apply CRISPR-Cas9 to identify tumor suppressor genes in glioblastoma cell lines. Training provided for all wet-lab techniques.", skills:["Biology","Lab Techniques","Data Analysis"], remote:false },
+  { id:4, title:"Climate Economics & Carbon Pricing", professor:"Dr. Alex Thompson", lab:"Environmental Policy Lab", school:"Yale", field:"Economics", location:"Remote", deadline:"Fall 2026", spots:4, description:"Model the economic impacts of carbon pricing mechanisms across sectors. Uses econometric models and policy simulation frameworks.", skills:["R","Stata","Economics"], remote:true },
+  { id:5, title:"Mental Health in College Students", professor:"Dr. Priya Sharma", lab:"Clinical Psychology Lab", school:"UCLA", field:"Psychology", location:"Hybrid", deadline:"Applications reviewed on a rolling basis", spots:2, description:"Longitudinal study on anxiety and depression prevalence among undergraduates. IRB-approved survey research with statistical analysis.", skills:["SPSS","Survey Design","Statistics"], remote:false },
+  { id:6, title:"mRNA Vaccine Delivery Systems", professor:"Dr. Robert Kim", lab:"Drug Delivery Lab", school:"Harvard", field:"Biomedical Engineering", location:"In-Person", deadline:"Spring 2027", spots:2, description:"Design and test lipid nanoparticle formulations for improved mRNA delivery efficiency. Hands-on lab experience with cell culture systems.", skills:["Chemistry","Biology","Lab Work"], remote:false },
+  { id:7, title:"Urban Air Quality Monitoring", professor:"Dr. Lisa Wang", lab:"Environmental Health Lab", school:"Columbia", field:"Public Health", location:"Hybrid", deadline:"Fall 2026", spots:3, description:"Deploy IoT sensor networks across NYC to track PM2.5 and NO2 concentrations. Covers data pipeline development and spatial analysis.", skills:["Python","GIS","Data Science"], remote:false },
+  { id:8, title:"Quantum Computing Algorithms", professor:"Dr. Michael Foster", lab:"Quantum Information Lab", school:"Caltech", field:"Computer Science", location:"Remote", deadline:"Applications reviewed on a rolling basis", spots:2, description:"Develop and benchmark quantum algorithms for optimization problems using Qiskit and PennyLane. Background in linear algebra required.", skills:["Python","Qiskit","Linear Algebra"], remote:true },
 ];
 
 const mockApplicants = [
@@ -66,18 +66,11 @@ const mockApplicants = [
     goals: "I want to work at the intersection of environmental justice and public policy, eventually directing a community health organization in under-resourced urban areas." },
 ];
 
-const mockProfessors = [
-  { id:1, name:"Dr. Sarah Chen",      school:"MIT",          dept:"Neuroscience",   labs:2, active:true },
-  { id:2, name:"Dr. James Park",      school:"Stanford",     dept:"Computer Science",labs:1, active:true },
-  { id:3, name:"Dr. Maria Rodriguez", school:"Johns Hopkins", dept:"Oncology",       labs:1, active:true },
-  { id:4, name:"Dr. Alex Thompson",   school:"Yale",         dept:"Economics",      labs:2, active:false },
-];
-
-const mockStudentApplications = [
-  { id: 101, title: "Neural Correlates of Decision Making", professor: "Dr. Sarah Chen", applied: "May 28, 2025", status: "Interview" },
-  { id: 102, title: "CRISPR Gene Editing in Cancer Cells", professor: "Dr. Maria Rodriguez", applied: "May 15, 2025", status: "Rejected" },
-  { id: 103, title: "Mental Health in College Students", professor: "Dr. Priya Sharma", applied: "June 02, 2025", status: "New" },
-  { id: 104, title: "Urban Air Quality Monitoring", professor: "Dr. Lisa Wang", applied: "May 20, 2025", status: "Reviewed" }
+const initialStudentApplications = [
+  { id: 101, applicantId: 1, title: "Neural Correlates of Decision Making", professor: "Dr. Sarah Chen", applied: "Jun 10, 2026", status: "New" },
+  { id: 102, applicantId: 3, title: "CRISPR Gene Editing in Cancer Cells", professor: "Dr. Maria Rodriguez", applied: "Jun 08, 2026", status: "Accepted" },
+  { id: 103, applicantId: 5, title: "Mental Health in College Students", professor: "Dr. Priya Sharma", applied: "Jun 02, 2026", status: "New" },
+  { id: 104, applicantId: 7, title: "Urban Air Quality Monitoring", professor: "Dr. Lisa Wang", applied: "Jun 05, 2026", status: "Interview" }
 ];
 
 
@@ -96,6 +89,15 @@ const STATUS_COLORS = {
 const STATUS_OPTIONS = ["New", "Reviewed", "Interview", "Accepted", "Rejected"];
 const APPLICANTS_STORAGE_KEY = "recon_professor_applicants";
 const NOTIFICATIONS_STORAGE_KEY = "recon_status_notifications";
+const STUDENT_APPLICATIONS_STORAGE_KEY = "recon_student_applications";
+const CONTACT_CONTEXT_STORAGE_KEY = "recon_contact_context";
+
+const applicantOpportunityMap = {
+  1: { studentApplicationId: 101, title: "Neural Correlates of Decision Making", professor: "Dr. Sarah Chen" },
+  3: { studentApplicationId: 102, title: "CRISPR Gene Editing in Cancer Cells", professor: "Dr. Maria Rodriguez" },
+  5: { studentApplicationId: 103, title: "Mental Health in College Students", professor: "Dr. Priya Sharma" },
+  7: { studentApplicationId: 104, title: "Urban Air Quality Monitoring", professor: "Dr. Lisa Wang" },
+};
 
 function readStoredJSON(key, fallback) {
   if (typeof window === "undefined") return fallback;
@@ -110,6 +112,58 @@ function readStoredJSON(key, fallback) {
 function writeStoredJSON(key, value) {
   if (typeof window === "undefined") return;
   window.localStorage.setItem(key, JSON.stringify(value));
+}
+
+function currentDateLabel() {
+  return new Date().toLocaleDateString([], {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
+function readStudentApplications() {
+  return readStoredJSON(STUDENT_APPLICATIONS_STORAGE_KEY, initialStudentApplications);
+}
+
+function writeStudentApplications(applications) {
+  writeStoredJSON(STUDENT_APPLICATIONS_STORAGE_KEY, applications);
+}
+
+function addStudentApplication(opp, form) {
+  if (!opp) return;
+  const existing = readStudentApplications();
+  const alreadyApplied = existing.some(app => app.title === opp.title);
+  if (alreadyApplied) return;
+  writeStudentApplications([
+    {
+      id: Date.now(),
+      applicantId: null,
+      title: opp.title,
+      professor: opp.professor,
+      applied: currentDateLabel(),
+      status: "New",
+      school: form.school,
+      major: form.major,
+    },
+    ...existing,
+  ]);
+}
+
+function updateStudentApplicationStatus(applicantId, newStatus) {
+  const mapped = applicantOpportunityMap[applicantId];
+  if (!mapped) return;
+  const existing = readStudentApplications();
+  const next = existing.map(app => (
+    app.applicantId === applicantId || app.id === mapped.studentApplicationId || app.title === mapped.title
+      ? { ...app, status: newStatus, lastUpdated: formatNotificationTime() }
+      : app
+  ));
+  writeStudentApplications(next);
+}
+
+function validateEmail(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
 function formatNotificationTime(date = new Date()) {
@@ -183,15 +237,15 @@ function createNotificationRecord({ applicant, oldStatus, newStatus }) {
     oldStatus,
     newStatus,
     sentAt: formatNotificationTime(),
-    channel: "Email",
-    deliveryState: "Sent",
+    channel: "Email Draft",
+    deliveryState: "Prepared",
     ...emailDraft,
   };
 }
 
 function simulateEmailDelivery(record) {
   return new Promise((resolve) => {
-    window.setTimeout(() => resolve({ ok: true, providerId: `demo-${record.id}` }), 550);
+    window.setTimeout(() => resolve({ ok: true, providerId: `draft-${record.id}` }), 550);
   });
 }
 
@@ -269,6 +323,52 @@ const GLOBAL_CSS = `
       border-color: ${C.blue} !important;
       outline: 1px solid ${C.blue} !important;
   }
+
+  button:focus-visible, a:focus-visible {
+      outline: 2px solid ${C.sky};
+      outline-offset: 2px;
+  }
+
+  @media (max-width: 900px) {
+    .mobile-menu-btn { display: flex !important; }
+    .nav-inner { position: relative; height: 62px !important; padding: 0 18px !important; }
+    .nav-links {
+      display: none !important;
+      position: absolute;
+      top: 62px;
+      left: 14px;
+      right: 14px;
+      background: rgba(255,255,255,.98);
+      border: 1px solid ${C.borderSub};
+      border-radius: 8px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.12);
+      padding: 10px;
+      flex-direction: column;
+      align-items: stretch !important;
+      gap: 4px !important;
+    }
+    .nav-links.is-open { display: flex !important; }
+    .nav-links .nav-link, .nav-links .btn-primary { width: 100%; text-align: left; margin-left: 0 !important; justify-content: flex-start; }
+    .hero-grid, .university-value-grid, .detail-grid { grid-template-columns: 1fr !important; gap: 34px !important; }
+    .benefits-grid, .how-grid, .footer-grid { grid-template-columns: 1fr !important; gap: 28px !important; }
+    .value-metrics { flex-direction: column !important; gap: 16px !important; }
+    .form-grid { grid-template-columns: 1fr !important; gap: 14px !important; }
+    .stats-grid, .student-stats { grid-template-columns: 1fr !important; }
+    .student-header, .dashboard-header { align-items: flex-start !important; flex-direction: column !important; }
+    .student-table-wrap, .applicant-table-wrap { overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
+    .student-table-wrap table { min-width: 760px; }
+    .applicant-table { min-width: 980px; }
+  }
+
+  @media (max-width: 560px) {
+    section, .page-pad { padding-left: 20px !important; padding-right: 20px !important; }
+    .hero-grid { padding-left: 22px !important; padding-right: 22px !important; }
+    .hero-grid h1 { font-size: 2.35rem !important; letter-spacing: -0.8px !important; }
+    .opp-card { padding: 20px !important; }
+    .contact-card, .apply-card { padding: 24px !important; }
+    .modal-actions { flex-direction: column !important; }
+    .modal-actions button { width: 100%; }
+  }
 `;
 
 // ─── SHARED PRIMITIVES ─────────────────────────────────────────────────────────
@@ -278,16 +378,6 @@ function Badge({ status }) {
     <span style={{ background:s.bg, color:s.text, border:`1px solid ${s.border}`, borderRadius: 4, padding:"2px 11px", fontSize:11, fontWeight:700, whiteSpace:"nowrap", letterSpacing:".3px" }}>
       {status}
     </span>
-  );
-}
-
-function MeshBg() {
-  return (
-    <div style={{ position:"absolute", inset:0, overflow:"hidden", pointerEvents:"none", zIndex:0 }}>
-      <div style={{ position:"absolute", width:700, height:700, borderRadius:"50%",  top:"-20%", left:"-10%", animation:"mesh1 18s ease-in-out infinite" }} />
-      <div style={{ position:"absolute", width:500, height:500, borderRadius:"50%",  bottom:"-10%", right:"-5%", animation:"mesh2 22s ease-in-out infinite" }} />
-      <div style={{ position:"absolute", inset:0, backgroundImage:"radial-gradient(rgba(56,189,248,.04) 1px, transparent 1px)", backgroundSize:"40px 40px" }} />
-    </div>
   );
 }
 
@@ -316,6 +406,7 @@ function Logo({ onClick }) {
 function Nav({ page, setPage, user, setShowAuthModal, handleLogout }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   useEffect(() => {
     const h = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", h);
@@ -333,6 +424,11 @@ function Nav({ page, setPage, user, setShowAuthModal, handleLogout }) {
     links.push({ label: "Dashboard", id: user.role === "professor" ? "dashboard" : "student" });
   }
 
+  const handleNav = (id) => {
+    setPage(id);
+    setMobileOpen(false);
+  };
+
   return (
     <nav style={{
       position:"fixed", top:0, left:0, right:0, zIndex:200,
@@ -340,11 +436,15 @@ function Nav({ page, setPage, user, setShowAuthModal, handleLogout }) {
       borderBottom:`1px solid ${scrolled ? "rgba(56,189,248,.1)" : "transparent"}`,
       transition:"background .3s, border-color .3s",
     }}>
-      <div style={{ maxWidth:1280, margin:"0 auto", padding:"0 28px", display:"flex", alignItems:"center", justifyContent:"space-between", height:64 }}>
-        <Logo onClick={() => setPage("home")} />
-        <div style={{ display:"flex", gap:2, alignItems:"center" }}>
+      <div className="nav-inner" style={{ maxWidth:1280, margin:"0 auto", padding:"0 28px", display:"flex", alignItems:"center", justifyContent:"space-between", height:64 }}>
+        <Logo onClick={() => handleNav("home")} />
+        <button className="mobile-menu-btn" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Open navigation menu"
+          style={{ display:"none", background:"rgba(0,51,102,.08)", border:`1px solid ${C.borderSub}`, color:C.blue, borderRadius:6, width:42, height:38, cursor:"pointer", alignItems:"center", justifyContent:"center" }}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div className={`nav-links ${mobileOpen ? "is-open" : ""}`} style={{ display:"flex", gap:2, alignItems:"center" }}>
           {links.map(l => (
-            <button key={l.id} className="nav-link" onClick={() => setPage(l.id)}
+            <button key={l.id} className="nav-link" onClick={() => handleNav(l.id)}
               style={{ background:"none", border:"none", color: page===l.id ? C.sky : C.dim, fontWeight:500, fontSize:14, padding:"6px 14px", borderRadius: 4, cursor:"pointer", fontFamily: "Helvetica, Arial, sans-serif" }}>
               {l.label}
             </button>
@@ -406,7 +506,7 @@ function DashMockup() {
   );
 }
 
-function Hero({ setPage }) {
+function Hero({ setPage, onPartner }) {
   return (
     <section style={{ minHeight:"100vh", position:"relative", overflow:"hidden", display:"flex", alignItems:"center", paddingTop:80 }}>
       
@@ -417,7 +517,7 @@ function Hero({ setPage }) {
         <div key={s} style={{ position:"absolute", top:"50%", left:"28%", width:s, height:s, borderRadius:"50%", border:"1px solid rgba(56,189,248,.07)", transform:"translate(-50%,-50%)", display:"none", animation:`pulse ${5+i*1.5}s ease-in-out infinite`,  pointerEvents:"none", zIndex:0 }} />
       ))}
 
-      <div style={{ maxWidth:1280, margin:"0 auto", padding:"0 28px", display:"grid", gridTemplateColumns:"1fr 1fr", gap:64, alignItems:"center", width:"100%", position:"relative", zIndex:1 }}>
+      <div className="hero-grid" style={{ maxWidth:1280, margin:"0 auto", padding:"0 28px", display:"grid", gridTemplateColumns:"1fr 1fr", gap:64, alignItems:"center", width:"100%", position:"relative", zIndex:1 }}>
         <div style={{  }}>
           <div style={{ display:"inline-flex", alignItems:"center", gap:8, background:"rgba(37,99,235,.12)", border:"1px solid rgba(56,189,248,.25)", borderRadius: 4, padding:"6px 16px", marginBottom:28 }}>
             <div style={{ width:6, height:6, borderRadius:"50%", background:C.green, boxShadow:`0 0 8px ${C.green}` }} />
@@ -432,7 +532,7 @@ function Hero({ setPage }) {
           </h1>
 
           <p style={{ color:C.dimLight, fontSize:17, lineHeight:1.75, marginBottom:36, maxWidth:480 }}>
-            RECON centralizes student research applications — giving motivated students a place to be discovered, and professors a cleaner way to review applicants.
+            RECON helps students discover research opportunities and helps faculty manage structured applications in one place.
           </p>
 
           <div style={{ display:"flex", gap:14, flexWrap:"wrap" }}>
@@ -440,20 +540,12 @@ function Hero({ setPage }) {
               style={{ background:C.blue, color:"#fff", border:"none", borderRadius: 4, padding:"14px 28px", fontSize:15, fontWeight:700, cursor:"pointer", boxShadow:"0 6px 28px rgba(37,99,235,.5)" }}>
               Explore Opportunities →
             </button>
-            <button className="btn-ghost"
+            <button className="btn-ghost" onClick={onPartner}
               style={{ background:"rgba(0,0,0,.05)", color:C.dimLight, border:`1px solid ${C.borderSub}`, borderRadius: 4, padding:"14px 28px", fontSize:15, fontWeight:600, cursor:"pointer" }}>
               Partner With RECON
             </button>
           </div>
 
-          <div style={{ display:"flex", gap:36, marginTop:44, paddingTop:36, borderTop:`1px solid ${C.borderSub}` }}>
-            {[["12+","Universities"],["200+","Opportunities"],["1,400+","Applications"]].map(([n,l]) => (
-              <div key={l}>
-                <div style={{ fontFamily: "Helvetica, Arial, sans-serif", fontSize:28, fontWeight:800, color:C.white, letterSpacing:"-1px" }}>{n}</div>
-                <div style={{ color:C.dim, fontSize:13, marginTop:2 }}>{l}</div>
-              </div>
-            ))}
-          </div>
         </div>
 
         <div style={{ animation:"floatY 7s ease-in-out infinite", animationDelay:".5s" }}>
@@ -493,6 +585,38 @@ function ProblemSection() {
   );
 }
 
+function UniversityValueSection() {
+  const values = [
+    { title:"Centralized Access", desc:"Bring research openings into one searchable experience so students can find opportunities across departments without relying on scattered pages or informal networks." },
+    { title:"Structured Review", desc:"Give faculty cleaner applications with consistent academic context, written responses, and status tracking instead of fragmented email threads." },
+    { title:"Program Visibility", desc:"Help departments understand research engagement patterns, applicant interest, and where students need clearer pathways into labs." },
+  ];
+  return (
+    <section style={{ padding:"90px 28px", background:C.bg }}>
+      <div style={{ maxWidth:1100, margin:"0 auto", display:"grid", gridTemplateColumns:"0.9fr 1.1fr", gap:46, alignItems:"center" }} className="university-value-grid">
+        <div>
+          <span style={{ color:C.sky, fontSize:12, fontWeight:700, letterSpacing:"1.8px", textTransform:"uppercase" }}>For Universities</span>
+          <h2 style={{ fontFamily:"Helvetica, Arial, sans-serif", fontSize:"clamp(1.9rem,3vw,2.6rem)", fontWeight:800, color:C.white, marginTop:12, marginBottom:16, letterSpacing:"-0.5px" }}>A clearer research pathway across campus.</h2>
+          <p style={{ color:C.dimLight, fontSize:16, lineHeight:1.8 }}>RECON gives universities a cleaner way to organize research access, reduce faculty inbox burden, and make student engagement easier to see across programs.</p>
+        </div>
+        <div style={{ display:"grid", gap:14 }}>
+          {values.map((v, i) => (
+            <div key={v.title} className="value-card" style={{ background:C.bgCard, border:`1px solid ${C.borderSub}`, borderRadius:8, padding:"22px 24px", boxShadow:"0 10px 28px rgba(0,0,0,0.04)" }}>
+              <div style={{ display:"flex", gap:14, alignItems:"flex-start" }}>
+                <div style={{ width:34, height:34, borderRadius:8, background:"rgba(0,51,102,.08)", color:C.blue, display:"flex", alignItems:"center", justifyContent:"center", fontWeight:800, flexShrink:0 }}>{i + 1}</div>
+                <div>
+                  <h3 style={{ fontFamily:"Helvetica, Arial, sans-serif", fontSize:17, color:C.white, marginBottom:6 }}>{v.title}</h3>
+                  <p style={{ color:C.dim, fontSize:14, lineHeight:1.7 }}>{v.desc}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // ─── HOW IT WORKS ─────────────────────────────────────────────────────────────
 function HowItWorks() {
   const steps = [
@@ -508,7 +632,7 @@ function HowItWorks() {
           <span style={{ color:C.sky, fontSize:12, fontWeight:700, letterSpacing:"1.8px", textTransform:"uppercase" }}>How It Works</span>
           <h2 style={{ fontFamily: "Helvetica, Arial, sans-serif", fontSize:"clamp(1.9rem,3vw,2.7rem)", fontWeight:800, color:C.white, marginTop:12 }}>Simple. Structured. Streamlined.</h2>
         </div>
-        <div style={{ display:"grid", gridTemplateColumns:"repeat(3, 1fr)", gap:40 }}>
+        <div className="how-grid" style={{ display:"grid", gridTemplateColumns:"repeat(3, 1fr)", gap:40 }}>
           {steps.map((s, i) => (
             <div key={s.step} style={{ position:"relative", textAlign:"center" }}>
               {i < 2 && <div style={{ position:"absolute", top:40, left:"calc(50% + 52px)", right:"calc(-50% + 52px)", height:1, background:C.blue }} />}
@@ -536,11 +660,11 @@ function Benefits() {
   return (
     <section style={{ padding:"110px 28px", background:C.bgMid }}>
       <div style={{ maxWidth:1100, margin:"0 auto" }}>
-        <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:64 }}>
+        <div className="benefits-grid" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:64 }}>
           <div>
             <span style={{ color:C.sky, fontSize:12, fontWeight:700, letterSpacing:"1.8px", textTransform:"uppercase" }}>For Students</span>
             <h2 style={{ fontFamily: "Helvetica, Arial, sans-serif", fontSize:"clamp(1.5rem,2.5vw,2.1rem)", fontWeight:800, color:C.white, marginTop:12, marginBottom:28, letterSpacing:"-0.4px" }}>Everything you need to land your first research role.</h2>
-            {["Browse vetted opportunities from top universities","Apply with a structured form — no cold emailing","Track your application status in real time","Get discovered by professors actively seeking students","Filter by field, location, deadline, and more"].map(b => (
+            {["Browse research opportunities across major fields","Apply with a structured form — no cold emailing","Track application updates in one dashboard","Share a consistent profile with faculty reviewers","Filter by field, location, deadline, and more"].map(b => (
               <div key={b} style={{ display:"flex", gap:12, alignItems:"flex-start", marginBottom:16 }}>
                 {check(C.green)}
                 <span style={{ color:C.dimLight, fontSize:15, lineHeight:1.55 }}>{b}</span>
@@ -550,7 +674,7 @@ function Benefits() {
           <div>
             <span style={{ color:C.blue, fontSize:12, fontWeight:700, letterSpacing:"1.8px", textTransform:"uppercase" }}>For Professors</span>
             <h2 style={{ fontFamily: "Helvetica, Arial, sans-serif", fontSize:"clamp(1.5rem,2.5vw,2.1rem)", fontWeight:800, color:C.white, marginTop:12, marginBottom:28, letterSpacing:"-0.4px" }}>Find motivated students without the inbox chaos.</h2>
-            {["Post research opportunities in minutes","Receive structured applications — not random emails","Review all applicants in one organized dashboard","Filter by GPA, skills, year, and research interests","Move candidates through a customizable hiring pipeline"].map(b => (
+            {["Create clear research listings for students","Receive structured applications — not random emails","Review all applicants in one organized dashboard","Filter by GPA, skills, year, and research interests","Move candidates through a simple review pipeline"].map(b => (
               <div key={b} style={{ display:"flex", gap:12, alignItems:"flex-start", marginBottom:16 }}>
                 {check(C.sky)}
                 <span style={{ color:C.dimLight, fontSize:15, lineHeight:1.55 }}>{b}</span>
@@ -686,6 +810,7 @@ function Section({ title, children }) {
 }
 
 function OpportunityDetailPage({ opp, setPage }) {
+  const [saved, setSaved] = useState(false);
   if (!opp) return null;
   const fc = FIELD_COLORS[opp.field] || C.sky;
   return (
@@ -705,7 +830,7 @@ function OpportunityDetailPage({ opp, setPage }) {
         </div>
       </div>
 
-      <div style={{ maxWidth:960, margin:"0 auto", padding:"40px 28px", display:"grid", gridTemplateColumns:"1fr 320px", gap:32 }}>
+      <div className="detail-grid" style={{ maxWidth:960, margin:"0 auto", padding:"40px 28px", display:"grid", gridTemplateColumns:"1fr 320px", gap:32 }}>
         <div>
           <Section title="About This Research">
             <p style={{ color:C.dimLight, lineHeight:1.8 }}>{opp.description}</p>
@@ -739,8 +864,8 @@ function OpportunityDetailPage({ opp, setPage }) {
               style={{ width:"100%", background:C.blue, color:"#fff", border:"none", borderRadius: 4, padding:"14px", fontSize:15, fontWeight:700, cursor:"pointer", marginBottom:10, boxShadow:"0 4px 20px rgba(37,99,235,.4)" }}>
               Apply Now →
             </button>
-            <button style={{ width:"100%", background:"rgba(0,0,0,.04)", color:C.dim, border:`1px solid ${C.borderSub}`, borderRadius: 4, padding:"12px", fontSize:14, cursor:"pointer" }}>
-              ♡ Save Opportunity
+            <button onClick={() => setSaved(!saved)} style={{ width:"100%", background:saved ? "rgba(46,125,50,.08)" : "rgba(0,0,0,.04)", color:saved ? C.green : C.dim, border:`1px solid ${saved ? "rgba(46,125,50,.25)" : C.borderSub}`, borderRadius: 4, padding:"12px", fontSize:14, cursor:"pointer", fontWeight:700 }}>
+              {saved ? "Saved to Dashboard" : "Save Opportunity"}
             </button>
           </div>
         </div>
@@ -750,23 +875,53 @@ function OpportunityDetailPage({ opp, setPage }) {
 }
 
 // ─── APPLICATION FORM ─────────────────────────────────────────────────────────
-function ApplicationForm({ setPage }) {
+function ApplicationForm({ setPage, opp }) {
   const [form, setForm] = useState({ name:"", email:"", school:"", year:"", major:"", gpa:"", interests:"", experience:"", skills:"", why:"", contribute:"" });
+  const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
-  const update = (k,v) => setForm(f=>({...f,[k]:v}));
+  const update = (k,v) => {
+    setForm(f=>({...f,[k]:v}));
+    setErrors(e => ({ ...e, [k]: "" }));
+  };
+  const validate = () => {
+    const next = {};
+    if (!form.name.trim()) next.name = "Enter your full name.";
+    if (!form.email.trim()) next.email = "Enter your university email.";
+    else if (!validateEmail(form.email)) next.email = "Enter a valid email address.";
+    if (!form.school.trim()) next.school = "Enter your university or college.";
+    if (!form.year) next.year = "Select your year.";
+    if (!form.major.trim()) next.major = "Enter your major or program.";
+    if (!form.why.trim()) next.why = "Share why this opportunity interests you.";
+    setErrors(next);
+    return Object.keys(next).length === 0;
+  };
+  const submit = () => {
+    if (!validate()) return;
+    addStudentApplication(opp, form);
+    setSubmitted(true);
+  };
   const inp = { width:"100%", background:"rgba(0,0,0,.04)", border:`1px solid ${C.border}`, borderRadius: 4, padding:"12px 14px", color:C.white, fontSize:14, outline:"none" };
   const lbl = { color:C.dim, fontSize:13, fontWeight:500, display:"block", marginBottom:6 };
+  const err = (key) => errors[key] ? <div style={{ color:C.red, fontSize:12, marginTop:6, fontWeight:600 }}>{errors[key]}</div> : null;
 
   if (submitted) return (
     <div style={{ minHeight:"100vh", background:C.bg, paddingTop:80, display:"flex", alignItems:"center", justifyContent:"center" }}>
       <div style={{ textAlign:"center", padding:40, animation:"fadeUp .6s ease both" }}>
-        <div style={{ fontSize:68, marginBottom:22 }}></div>
-        <h2 style={{ fontFamily: "Helvetica, Arial, sans-serif", fontSize:30, fontWeight:800, color:C.white, marginBottom:14 }}>Application Submitted!</h2>
-        <p style={{ color:C.dim, marginBottom:30 }}>The professor will review your application and respond within 1–2 weeks.</p>
-        <button className="btn-primary" onClick={() => setPage("opportunities")}
-          style={{ background:C.blue, color:"#fff", border:"none", borderRadius: 4, padding:"13px 28px", fontSize:15, fontWeight:700, cursor:"pointer", boxShadow:"0 4px 20px rgba(37,99,235,.4)" }}>
-          Browse More Opportunities →
-        </button>
+        <div style={{ width:68, height:68, borderRadius:"50%", margin:"0 auto 22px", background:"rgba(46,125,50,.12)", color:C.green, display:"flex", alignItems:"center", justifyContent:"center" }}>
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/></svg>
+        </div>
+        <h2 style={{ fontFamily: "Helvetica, Arial, sans-serif", fontSize:30, fontWeight:800, color:C.white, marginBottom:14 }}>Application submitted</h2>
+        <p style={{ color:C.dim, marginBottom:30 }}>You can track this opportunity from your dashboard.</p>
+        <div style={{ display:"flex", gap:12, justifyContent:"center", flexWrap:"wrap" }}>
+          <button className="btn-primary" onClick={() => setPage("student")}
+            style={{ background:C.blue, color:"#fff", border:"none", borderRadius: 4, padding:"13px 24px", fontSize:15, fontWeight:700, cursor:"pointer", boxShadow:"0 4px 20px rgba(37,99,235,.4)" }}>
+            Go to Dashboard →
+          </button>
+          <button onClick={() => setPage("opportunities")}
+            style={{ background:"#fff", color:C.dimLight, border:`1px solid ${C.border}`, borderRadius:4, padding:"13px 22px", fontSize:15, fontWeight:700, cursor:"pointer" }}>
+            Browse More Opportunities
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -778,24 +933,25 @@ function ApplicationForm({ setPage }) {
         <h1 style={{ fontFamily: "Helvetica, Arial, sans-serif", fontSize:"clamp(1.8rem,3vw,2.6rem)", fontWeight:800, color:C.white, marginTop:8, marginBottom:8, letterSpacing:"-0.5px" }}>Research Application</h1>
         <p style={{ color:C.dim, fontSize:15, marginBottom:40 }}>Complete all fields. Applications are reviewed in the order received.</p>
 
-        <div style={{ background:C.bgCard, border:`1px solid ${C.border}`, borderRadius: 4, padding:38 }}>
-          <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:20, marginBottom:20 }}>
+        <div className="apply-card" style={{ background:C.bgCard, border:`1px solid ${C.border}`, borderRadius: 4, padding:38 }}>
+          <div className="form-grid" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:20, marginBottom:20 }}>
             {[["Full Name","name","text","Emma Johnson"],["Email Address","email","email","you@university.edu"]].map(([label,key,type,ph])=>(
-              <div key={key}><label style={lbl}>{label}</label><input type={type} placeholder={ph} value={form[key]} onChange={e=>update(key,e.target.value)} style={inp}/></div>
+              <div key={key}><label style={lbl}>{label}</label><input type={type} placeholder={ph} value={form[key]} onChange={e=>update(key,e.target.value)} style={{ ...inp, borderColor: errors[key] ? C.red : C.border }}/>{err(key)}</div>
             ))}
           </div>
-          <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:20, marginBottom:20 }}>
-            <div><label style={lbl}>University / College</label><input placeholder="MIT" value={form.school} onChange={e=>update("school",e.target.value)} style={inp}/></div>
+          <div className="form-grid" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:20, marginBottom:20 }}>
+            <div><label style={lbl}>University / College</label><input placeholder="MIT" value={form.school} onChange={e=>update("school",e.target.value)} style={{ ...inp, borderColor: errors.school ? C.red : C.border }}/>{err("school")}</div>
             <div>
               <label style={lbl}>Year / Grade</label>
-              <select value={form.year} onChange={e=>update("year",e.target.value)} style={{ ...inp, cursor:"pointer" }}>
+              <select value={form.year} onChange={e=>update("year",e.target.value)} style={{ ...inp, cursor:"pointer", borderColor: errors.year ? C.red : C.border }}>
                 <option value="">Select year</option>
                 {["Freshman","Sophomore","Junior","Senior","Graduate"].map(y=><option key={y}>{y}</option>)}
               </select>
+              {err("year")}
             </div>
           </div>
-          <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:20, marginBottom:20 }}>
-            <div><label style={lbl}>Major / Program</label><input placeholder="e.g. Computer Science" value={form.major} onChange={e=>update("major",e.target.value)} style={inp}/></div>
+          <div className="form-grid" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:20, marginBottom:20 }}>
+            <div><label style={lbl}>Major / Program</label><input placeholder="e.g. Computer Science" value={form.major} onChange={e=>update("major",e.target.value)} style={{ ...inp, borderColor: errors.major ? C.red : C.border }}/>{err("major")}</div>
             <div><label style={lbl}>GPA</label><input type="number" step="0.01" placeholder="e.g. 3.85" value={form.gpa} onChange={e=>update("gpa",e.target.value)} style={inp}/></div>
           </div>
           {[["Research Interests","interests","Neuroscience, data analysis, cognitive science…"],["Prior Research Experience","experience","Describe any previous lab work, projects, or coursework…"],["Technical Skills","skills","Python, MATLAB, R, statistics, wet lab techniques…"]].map(([label,key,ph])=>(
@@ -803,7 +959,8 @@ function ApplicationForm({ setPage }) {
           ))}
           <div style={{ marginBottom:20 }}>
             <label style={lbl}>Why are you interested in this lab? <span style={{ color:C.sky }}>(Required)</span></label>
-            <textarea placeholder="Explain your motivation and what draws you to this specific research project…" value={form.why} onChange={e=>update("why",e.target.value)} rows={4} style={{ ...inp, resize:"vertical" }}/>
+            <textarea placeholder="Explain your motivation and what draws you to this specific research project…" value={form.why} onChange={e=>update("why",e.target.value)} rows={4} style={{ ...inp, resize:"vertical", borderColor: errors.why ? C.red : C.border }}/>
+            {err("why")}
           </div>
           <div style={{ marginBottom:28 }}>
             <label style={lbl}>What can you contribute to this lab?</label>
@@ -814,7 +971,7 @@ function ApplicationForm({ setPage }) {
             <div style={{ color:C.white, fontWeight:600, fontSize:14 }}>Upload Resume (PDF)</div>
             <div style={{ color:C.dim, fontSize:12, marginTop:4 }}>Drag and drop or click to browse</div>
           </div>
-          <button className="btn-primary" onClick={() => setSubmitted(true)}
+          <button className="btn-primary" onClick={submit}
             style={{ width:"100%", background:C.blue, color:"#fff", border:"none", borderRadius: 4, padding:"15px", fontSize:16, fontWeight:700, cursor:"pointer", boxShadow:"0 4px 20px rgba(37,99,235,.4)", fontFamily: "Helvetica, Arial, sans-serif" }}>
             Submit Application →
           </button>
@@ -838,8 +995,8 @@ function StatusNotificationModal({ pendingNotification, onCancel, onConfirm, isS
         <div style={{ padding:"24px 28px", borderBottom:`1px solid ${C.borderSub}`, display:"flex", justifyContent:"space-between", gap:18, alignItems:"flex-start" }}>
           <div>
             <div style={{ color:C.sky, fontSize:11, fontWeight:800, letterSpacing:"1.5px", textTransform:"uppercase", marginBottom:8 }}>Status Notification</div>
-            <h2 style={{ fontFamily:"Helvetica, Arial, sans-serif", fontSize:24, lineHeight:1.2, color:C.white, marginBottom:8 }}>Update application status and notify student?</h2>
-            <p style={{ color:C.dim, fontSize:14, lineHeight:1.6 }}>RECON will update the dashboard status and create a student-facing email notification.</p>
+            <h2 style={{ fontFamily:"Helvetica, Arial, sans-serif", fontSize:24, lineHeight:1.2, color:C.white, marginBottom:8 }}>Update application status and prepare notification?</h2>
+            <p style={{ color:C.dim, fontSize:14, lineHeight:1.6 }}>RECON will update the dashboard status and prepare a student-facing email draft.</p>
           </div>
           <button onClick={onCancel} disabled={isSending} style={{ background:"none", border:"none", fontSize:22, color:C.dim, cursor:isSending ? "not-allowed" : "pointer" }}>✕</button>
         </div>
@@ -869,7 +1026,7 @@ function StatusNotificationModal({ pendingNotification, onCancel, onConfirm, isS
 
             <div style={{ background:`${newColor.bg}`, border:`1px solid ${newColor.border}`, borderRadius:6, padding:14 }}>
               <div style={{ color:newColor.text, fontSize:12, fontWeight:800, marginBottom:6 }}>{preview.headline}</div>
-              <div style={{ color:C.dimLight, fontSize:12, lineHeight:1.55 }}>This notification will be saved in the professor log and visible in the demo student notification inbox.</div>
+              <div style={{ color:C.dimLight, fontSize:12, lineHeight:1.55 }}>This notification will be saved in the professor log and reflected in the student dashboard.</div>
             </div>
           </div>
 
@@ -886,13 +1043,117 @@ function StatusNotificationModal({ pendingNotification, onCancel, onConfirm, isS
         </div>
 
         <div style={{ padding:"18px 28px", borderTop:`1px solid ${C.borderSub}`, display:"flex", justifyContent:"space-between", alignItems:"center", gap:12, background:"rgba(0,0,0,0.015)" }}>
-          <div style={{ color:C.dim, fontSize:12, lineHeight:1.45 }}>Demo email service is active locally. For production, connect this same action to a backend email provider like Resend or SendGrid.</div>
-          <div style={{ display:"flex", gap:10, flexShrink:0 }}>
+          <div style={{ color:C.dim, fontSize:12, lineHeight:1.45 }}>The status update is saved immediately. Use the generated draft to contact the student through your preferred email workflow.</div>
+          <div className="modal-actions" style={{ display:"flex", gap:10, flexShrink:0 }}>
             <button onClick={onCancel} disabled={isSending} style={{ background:"#fff", border:`1px solid ${C.border}`, color:C.dimLight, borderRadius:4, padding:"10px 14px", cursor:isSending ? "not-allowed" : "pointer", fontWeight:700 }}>Cancel</button>
             <button onClick={onConfirm} disabled={isSending} className="btn-primary" style={{ background:C.blue, color:"#fff", border:"none", borderRadius:4, padding:"10px 16px", cursor:isSending ? "not-allowed" : "pointer", fontWeight:800, minWidth:230 }}>
-              {isSending ? "Sending notification..." : "Update Status & Send"}
+              {isSending ? "Preparing draft..." : "Update Status & Generate Email Draft"}
             </button>
           </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PostOpportunityModal({ onClose }) {
+  const [form, setForm] = useState({ title:"", field:"Neuroscience", modality:"In-Person", deadline:"Fall 2026", description:"" });
+  const [errors, setErrors] = useState({});
+  const [saved, setSaved] = useState(false);
+  const inp = { width:"100%", background:"rgba(0,0,0,.04)", border:`1px solid ${C.border}`, borderRadius:4, padding:"11px 12px", color:C.white, fontSize:13, outline:"none" };
+  const update = (key, value) => {
+    setForm(prev => ({ ...prev, [key]: value }));
+    setErrors(prev => ({ ...prev, [key]: "" }));
+  };
+  const save = () => {
+    const next = {};
+    if (!form.title.trim()) next.title = "Add a listing title.";
+    if (!form.description.trim()) next.description = "Add a short project description.";
+    setErrors(next);
+    if (Object.keys(next).length) return;
+    setSaved(true);
+  };
+  const err = (key) => errors[key] ? <div style={{ color:C.red, fontSize:12, marginTop:6, fontWeight:600 }}>{errors[key]}</div> : null;
+
+  return (
+    <div style={{ position:"fixed", inset:0, background:"rgba(0,0,0,.46)", zIndex:1400, display:"flex", alignItems:"center", justifyContent:"center", padding:24 }}>
+      <div style={{ width:"min(640px, 100%)", background:C.bgCard, border:`1px solid ${C.border}`, borderRadius:8, boxShadow:"0 24px 70px rgba(0,0,0,0.22)", overflow:"hidden" }}>
+        <div style={{ padding:"22px 26px", borderBottom:`1px solid ${C.borderSub}`, display:"flex", justifyContent:"space-between", alignItems:"flex-start", gap:18 }}>
+          <div>
+            <div style={{ color:C.sky, fontSize:11, fontWeight:800, letterSpacing:"1.5px", textTransform:"uppercase", marginBottom:8 }}>New Opportunity</div>
+            <h2 style={{ fontFamily:"Helvetica, Arial, sans-serif", fontSize:24, color:C.white, marginBottom:6 }}>Create a research listing</h2>
+            <p style={{ color:C.dim, fontSize:14, lineHeight:1.55 }}>Draft a clear student-facing opportunity with requirements, modality, and review timing.</p>
+          </div>
+          <button onClick={onClose} style={{ background:"none", border:"none", fontSize:22, color:C.dim, cursor:"pointer" }}>x</button>
+        </div>
+        {saved ? (
+          <div style={{ padding:32, textAlign:"center" }}>
+            <div style={{ width:58, height:58, borderRadius:"50%", background:"rgba(46,125,50,.12)", color:C.green, display:"flex", alignItems:"center", justifyContent:"center", margin:"0 auto 16px" }}>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            </div>
+            <h3 style={{ color:C.white, fontFamily:"Helvetica, Arial, sans-serif", fontSize:22, marginBottom:8 }}>Listing draft saved</h3>
+            <p style={{ color:C.dim, fontSize:14, lineHeight:1.7, maxWidth:430, margin:"0 auto 22px" }}>Your opportunity is ready for review and can be published when your department workflow is complete.</p>
+            <button className="btn-primary" onClick={onClose} style={{ background:C.blue, color:"#fff", border:"none", borderRadius:4, padding:"11px 18px", fontWeight:800, cursor:"pointer" }}>Done</button>
+          </div>
+        ) : (
+          <div style={{ padding:"24px 26px" }}>
+            <div style={{ marginBottom:16 }}>
+              <label style={{ color:C.dim, fontSize:13, display:"block", marginBottom:6 }}>Opportunity Title</label>
+              <input value={form.title} onChange={e=>update("title", e.target.value)} placeholder="e.g. Computational Neuroscience Research Assistant" style={{ ...inp, borderColor: errors.title ? C.red : C.border }} />
+              {err("title")}
+            </div>
+            <div className="form-grid" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:14, marginBottom:16 }}>
+              <div>
+                <label style={{ color:C.dim, fontSize:13, display:"block", marginBottom:6 }}>Field</label>
+                <select value={form.field} onChange={e=>update("field", e.target.value)} style={{ ...inp, cursor:"pointer" }}>{FIELDS.filter(f=>f!=="All Fields").map(f=><option key={f}>{f}</option>)}</select>
+              </div>
+              <div>
+                <label style={{ color:C.dim, fontSize:13, display:"block", marginBottom:6 }}>Modality</label>
+                <select value={form.modality} onChange={e=>update("modality", e.target.value)} style={{ ...inp, cursor:"pointer" }}>{["In-Person","Hybrid","Remote"].map(m=><option key={m}>{m}</option>)}</select>
+              </div>
+            </div>
+            <div style={{ marginBottom:16 }}>
+              <label style={{ color:C.dim, fontSize:13, display:"block", marginBottom:6 }}>Review Timing</label>
+              <input value={form.deadline} onChange={e=>update("deadline", e.target.value)} placeholder="Fall 2026 or rolling review" style={inp} />
+            </div>
+            <div style={{ marginBottom:22 }}>
+              <label style={{ color:C.dim, fontSize:13, display:"block", marginBottom:6 }}>Project Description</label>
+              <textarea value={form.description} onChange={e=>update("description", e.target.value)} rows={4} placeholder="Describe the research question, student role, and expected skills." style={{ ...inp, resize:"vertical", borderColor: errors.description ? C.red : C.border }} />
+              {err("description")}
+            </div>
+            <div className="modal-actions" style={{ display:"flex", justifyContent:"flex-end", gap:10 }}>
+              <button onClick={onClose} style={{ background:"#fff", border:`1px solid ${C.border}`, color:C.dimLight, borderRadius:4, padding:"10px 14px", cursor:"pointer", fontWeight:700 }}>Cancel</button>
+              <button className="btn-primary" onClick={save} style={{ background:C.blue, color:"#fff", border:"none", borderRadius:4, padding:"10px 16px", cursor:"pointer", fontWeight:800 }}>Save Listing Draft</button>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function ResumePreviewModal({ applicant, onClose }) {
+  if (!applicant) return null;
+  return (
+    <div style={{ position:"fixed", inset:0, background:"rgba(0,0,0,.46)", zIndex:1400, display:"flex", alignItems:"center", justifyContent:"center", padding:24 }}>
+      <div style={{ width:"min(560px, 100%)", background:C.bgCard, border:`1px solid ${C.border}`, borderRadius:8, boxShadow:"0 24px 70px rgba(0,0,0,0.22)", overflow:"hidden" }}>
+        <div style={{ padding:"22px 26px", borderBottom:`1px solid ${C.borderSub}`, display:"flex", justifyContent:"space-between", gap:18 }}>
+          <div>
+            <div style={{ color:C.sky, fontSize:11, fontWeight:800, letterSpacing:"1.5px", textTransform:"uppercase", marginBottom:8 }}>Resume Preview</div>
+            <h2 style={{ fontFamily:"Helvetica, Arial, sans-serif", fontSize:23, color:C.white }}>{applicant.name}</h2>
+            <p style={{ color:C.dim, fontSize:13, marginTop:4 }}>{applicant.school} · {applicant.year} · {applicant.email}</p>
+          </div>
+          <button onClick={onClose} style={{ background:"none", border:"none", fontSize:22, color:C.dim, cursor:"pointer" }}>x</button>
+        </div>
+        <div style={{ padding:26 }}>
+          <div style={{ border:`1px solid ${C.borderSub}`, background:"rgba(0,0,0,.025)", borderRadius:8, padding:20, marginBottom:18 }}>
+            <h3 style={{ color:C.white, fontFamily:"Helvetica, Arial, sans-serif", fontSize:16, marginBottom:10 }}>Academic Snapshot</h3>
+            <p style={{ color:C.dimLight, lineHeight:1.7, fontSize:14 }}>GPA {applicant.gpa}. Research interest in {applicant.field}. Recent experience and written responses are available in the applicant profile panel.</p>
+          </div>
+          <div style={{ color:C.dim, fontSize:13, lineHeight:1.7 }}>A full PDF viewer can be connected when institution document storage is available. This preview keeps the review workflow moving from the applicant dashboard.</div>
+        </div>
+        <div style={{ padding:"16px 26px", borderTop:`1px solid ${C.borderSub}`, display:"flex", justifyContent:"flex-end" }}>
+          <button className="btn-primary" onClick={onClose} style={{ background:C.blue, color:"#fff", border:"none", borderRadius:4, padding:"10px 16px", cursor:"pointer", fontWeight:800 }}>Close Preview</button>
         </div>
       </div>
     </div>
@@ -908,6 +1169,8 @@ function ProfessorDashboard() {
   const [pendingNotification, setPendingNotification] = useState(null);
   const [isSending, setIsSending] = useState(false);
   const [toast, setToast] = useState(null);
+  const [showPostModal, setShowPostModal] = useState(false);
+  const [resumePreview, setResumePreview] = useState(null);
 
   useEffect(() => {
     writeStoredJSON(APPLICANTS_STORAGE_KEY, applicants);
@@ -944,6 +1207,7 @@ function ProfessorDashboard() {
           ? { ...a, status: pendingNotification.newStatus, lastNotifiedAt: record.sentAt }
           : a
       )));
+      updateStudentApplicationStatus(pendingNotification.applicant.id, pendingNotification.newStatus);
       setSelected(prev => (
         prev?.id === pendingNotification.applicant.id
           ? { ...prev, status: pendingNotification.newStatus, lastNotifiedAt: record.sentAt }
@@ -952,7 +1216,7 @@ function ProfessorDashboard() {
       setNotificationLog(prev => [record, ...prev].slice(0, 12));
       setToast({
         email: record.email,
-        message: `${record.newStatus} notification sent`,
+        message: `${record.newStatus} notification prepared`,
         record,
       });
       window.setTimeout(() => setToast(null), 5500);
@@ -969,7 +1233,7 @@ function ProfessorDashboard() {
       newStatus: applicant.status,
     });
     setNotificationLog(prev => [record, ...prev].slice(0, 12));
-    setToast({ email: record.email, message: `${record.newStatus} notification resent`, record });
+    setToast({ email: record.email, message: `${record.newStatus} notification prepared`, record });
     window.setTimeout(() => setToast(null), 5500);
   };
 
@@ -980,7 +1244,8 @@ function ProfessorDashboard() {
     setPendingNotification(null);
     window.localStorage.removeItem(APPLICANTS_STORAGE_KEY);
     window.localStorage.removeItem(NOTIFICATIONS_STORAGE_KEY);
-    setToast({ email: "demo reset", message: "Applicant statuses and notification log restored" });
+    writeStudentApplications(initialStudentApplications);
+    setToast({ email: "workspace", message: "Applicant statuses and notification log restored" });
     window.setTimeout(() => setToast(null), 3500);
   };
 
@@ -1022,21 +1287,21 @@ function ProfessorDashboard() {
     <div style={{ minHeight:"100vh", background:C.bg, paddingTop:80 }}>
       <div style={{ background:C.bgMid, borderBottom:`1px solid ${C.borderSub}`, padding:"34px 28px" }}>
         <div style={{ maxWidth:1350, margin:"0 auto" }}>
-          <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", flexWrap:"wrap", gap:16 }}>
+          <div className="dashboard-header" style={{ display:"flex", justifyContent:"space-between", alignItems:"center", flexWrap:"wrap", gap:16 }}>
             <div>
               <span style={{ color:C.sky, fontSize:11, fontWeight:700, letterSpacing:"1.8px", textTransform:"uppercase" }}>Professor Portal</span>
               <h1 style={{ fontFamily:"Helvetica, Arial, sans-serif", fontSize:26, fontWeight:800, color:C.white, marginTop:4 }}>Dr. Sarah Chen — Applicant Dashboard</h1>
               <div style={{ color:C.dim, fontSize:14, marginTop:2 }}>Cognitive Neuroscience Lab · MIT</div>
             </div>
             <div style={{ display:"flex", gap:10, flexWrap:"wrap" }}>
-              <button onClick={resetDemoData} style={{ ...inp, cursor:"pointer", color:C.dimLight }}>Reset Demo</button>
+              <button onClick={resetDemoData} style={{ ...inp, cursor:"pointer", color:C.dimLight }}>Reset View</button>
               <button onClick={exportApplicantsCSV} style={{ ...inp, cursor:"pointer", color:C.sky }}>Export CSV</button>
-              <button className="btn-primary" style={{ background:C.blue, color:"#fff", border:"none", borderRadius:4, padding:"10px 20px", fontWeight:700, cursor:"pointer", boxShadow:"0 4px 14px rgba(37,99,235,.4)" }}>
+              <button onClick={() => setShowPostModal(true)} className="btn-primary" style={{ background:C.blue, color:"#fff", border:"none", borderRadius:4, padding:"10px 20px", fontWeight:700, cursor:"pointer", boxShadow:"0 4px 14px rgba(37,99,235,.4)" }}>
                 + Post Opportunity
               </button>
             </div>
           </div>
-          <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:14, marginTop:28 }}>
+          <div className="stats-grid" style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:14, marginTop:28 }}>
             {stats.map(s => (
               <div key={s.label} style={{ background:`${s.color}10`, border:`1px solid ${s.color}25`, borderRadius:4, padding:"18px 22px" }}>
                 <div style={{ fontFamily:"Helvetica, Arial, sans-serif", fontSize:34, fontWeight:800, color:s.color }}>{s.value}</div>
@@ -1056,8 +1321,8 @@ function ProfessorDashboard() {
             </select>
           </div>
 
-          <div style={{ background:C.bgCard, border:`1px solid ${C.border}`, borderRadius:4, overflow:"hidden" }}>
-            <div style={{ display:"grid", gridTemplateColumns:"2fr 1fr 1fr 1fr 1fr 1.25fr", padding:"12px 20px", borderBottom:`1px solid ${C.borderSub}` }}>
+          <div className="applicant-table-wrap" style={{ background:C.bgCard, border:`1px solid ${C.border}`, borderRadius:4, overflow:"hidden" }}>
+            <div className="applicant-table" style={{ display:"grid", gridTemplateColumns:"2fr 1fr 1fr 1fr 1fr 1.25fr", padding:"12px 20px", borderBottom:`1px solid ${C.borderSub}` }}>
               {["Applicant", "School", "Year", "Applied", "Status", "Actions"].map(h => (
                 <div key={h} style={{ color:C.dim, fontSize:11, fontWeight:700, letterSpacing:"1px", textTransform:"uppercase" }}>{h}</div>
               ))}
@@ -1066,7 +1331,7 @@ function ProfessorDashboard() {
               <div style={{ padding:"30px 20px", color:C.dim, textAlign:"center", fontSize:14 }}>No applicants match your current search or status filter.</div>
             )}
             {filtered.map(a => (
-              <div key={a.id} className="action-row" onClick={() => setSelected(a.id === selected?.id ? null : a)}
+              <div key={a.id} className="action-row applicant-table" onClick={() => setSelected(a.id === selected?.id ? null : a)}
                 style={{ display:"grid", gridTemplateColumns:"2fr 1fr 1fr 1fr 1fr 1.25fr", padding:"16px 20px", borderBottom:`1px solid ${C.borderSub}`, cursor:"pointer", background:selected?.id === a.id ? "rgba(37,99,235,.08)" : "transparent", alignItems:"center", transition:"background .18s" }}>
                 <div style={{ display:"flex", alignItems:"center", gap:10 }}>
                   <div style={{ width:34, height:34, borderRadius:"50%", background:C.blue, display:"flex", alignItems:"center", justifyContent:"center", fontWeight:800, fontSize:13, flexShrink:0, color:"#fff" }}>{a.name.charAt(0)}</div>
@@ -1087,7 +1352,7 @@ function ProfessorDashboard() {
                     style={{ background:"rgba(0,0,0,.04)", border:`1px solid ${C.border}`, borderRadius:4, padding:"5px 8px", color:C.dimLight, fontSize:12, cursor:"pointer", outline:"none" }}>
                     {STATUS_OPTIONS.map(s => <option key={s}>{s}</option>)}
                   </select>
-                  <button onClick={() => resendNotification(a)} style={{ background:"rgba(0,51,102,.06)", border:`1px solid ${C.borderSub}`, color:C.sky, borderRadius:4, padding:"6px 8px", fontSize:11, fontWeight:700, cursor:"pointer" }}>Notify</button>
+                  <button onClick={() => resendNotification(a)} style={{ background:"rgba(0,51,102,.06)", border:`1px solid ${C.borderSub}`, color:C.sky, borderRadius:4, padding:"6px 8px", fontSize:11, fontWeight:700, cursor:"pointer" }}>Draft</button>
                 </div>
               </div>
             ))}
@@ -1097,14 +1362,14 @@ function ProfessorDashboard() {
             <div style={{ padding:"16px 20px", borderBottom:`1px solid ${C.borderSub}`, display:"flex", justifyContent:"space-between", alignItems:"center", gap:12 }}>
               <div>
                 <h3 style={{ fontFamily:"Helvetica, Arial, sans-serif", color:C.white, fontSize:16, fontWeight:800 }}>Notification History</h3>
-                <p style={{ color:C.dim, fontSize:12, marginTop:4 }}>Audit trail of status emails generated from this dashboard.</p>
+                <p style={{ color:C.dim, fontSize:12, marginTop:4 }}>Audit trail of status updates and prepared email drafts from this dashboard.</p>
               </div>
               {notificationLog.length > 0 && (
                 <button onClick={() => setNotificationLog([])} style={{ background:"#fff", border:`1px solid ${C.borderSub}`, color:C.dim, borderRadius:4, padding:"8px 10px", fontSize:12, cursor:"pointer" }}>Clear Log</button>
               )}
             </div>
             {notificationLog.length === 0 ? (
-              <div style={{ padding:"24px 20px", color:C.dim, fontSize:13 }}>No notifications sent yet. Change an applicant's status to generate the first student email update.</div>
+              <div style={{ padding:"24px 20px", color:C.dim, fontSize:13 }}>No notifications prepared yet. Change an applicant's status to create the first student update.</div>
             ) : (
               notificationLog.map(record => (
                 <div key={record.id} style={{ display:"grid", gridTemplateColumns:"1.4fr 1fr 1.1fr auto", gap:14, alignItems:"center", padding:"14px 20px", borderBottom:`1px solid ${C.borderSub}` }}>
@@ -1172,8 +1437,8 @@ function ProfessorDashboard() {
               <div style={{ color:C.dim, fontSize:13, marginBottom:8 }}>Notes</div>
               <textarea placeholder="Add internal notes about this applicant..." rows={3} style={{ width:"100%", background:"rgba(0,0,0,.04)", border:`1px solid ${C.border}`, borderRadius:4, padding:"10px", color:C.white, fontSize:13, resize:"vertical", outline:"none" }} />
             </div>
-            <button style={{ width:"100%", background:"rgba(37,99,235,.15)", border:"1px solid rgba(37,99,235,.35)", color:C.sky, borderRadius:4, padding:"12px", fontWeight:600, cursor:"pointer", marginBottom:8, fontSize:14 }}>Download Resume</button>
-            <button onClick={() => resendNotification(selected)} style={{ width:"100%", background:"rgba(0,0,0,.04)", border:`1px solid ${C.borderSub}`, color:C.dimLight, borderRadius:4, padding:"10px", cursor:"pointer", fontSize:14 }}>Resend Current Status Notification</button>
+            <button onClick={() => setResumePreview(selected)} style={{ width:"100%", background:"rgba(37,99,235,.15)", border:"1px solid rgba(37,99,235,.35)", color:C.sky, borderRadius:4, padding:"12px", fontWeight:600, cursor:"pointer", marginBottom:8, fontSize:14 }}>View Resume Preview</button>
+            <button onClick={() => resendNotification(selected)} style={{ width:"100%", background:"rgba(0,0,0,.04)", border:`1px solid ${C.borderSub}`, color:C.dimLight, borderRadius:4, padding:"10px", cursor:"pointer", fontSize:14 }}>Prepare Current Status Draft</button>
           </div>
         )}
       </div>
@@ -1186,8 +1451,8 @@ function ProfessorDashboard() {
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           </div>
           <div style={{ minWidth:0 }}>
-            <div style={{ fontWeight:700, fontSize:14, color:C.navy, marginBottom:2 }}>Notification Sent</div>
-            <div style={{ fontSize:12, color:C.dim }}>Sent to <b>{toast.email}</b> ({toast.message})</div>
+            <div style={{ fontWeight:700, fontSize:14, color:C.navy, marginBottom:2 }}>Notification Prepared</div>
+            <div style={{ fontSize:12, color:C.dim }}>Prepared for <b>{toast.email}</b> ({toast.message})</div>
             {toast.record && <a href={buildMailtoLink(toast.record)} style={{ display:"inline-block", marginTop:6, color:C.sky, fontSize:12, fontWeight:700, textDecoration:"none" }}>Open generated email draft →</a>}
           </div>
           <button onClick={() => setToast(null)} style={{ background:"none", border:"none", cursor:"pointer", color:C.dim, marginLeft:8, fontSize:18 }}>✕</button>
@@ -1199,54 +1464,43 @@ function ProfessorDashboard() {
           to { transform: translateX(0); opacity: 1; }
         }
       `}</style>
+      {showPostModal && <PostOpportunityModal onClose={() => setShowPostModal(false)} />}
+      <ResumePreviewModal applicant={resumePreview} onClose={() => setResumePreview(null)} />
     </div>
   );
 }
-
-// ─── ADMIN DASHBOARD ──────────────────────────────────────────────────────────
-function AdminCard({ title, children }) {
-  return (
-    <div style={{ background:C.bgCard, border:`1px solid ${C.border}`, borderRadius: 4, padding:24 }}>
-      <h3 style={{ fontFamily: "Helvetica, Arial, sans-serif", fontSize:15, fontWeight:700, color:C.white, marginBottom:16 }}>{title}</h3>
-      {children}
-    </div>
-  );
-}
-
 
 // ─── STUDENT DASHBOARD ────────────────────────────────────────────────────────
-function StudentDashboard() {
+function StudentDashboard({ setPage }) {
   const [hoveredRow, setHoveredRow] = useState(null);
   const [notificationLog, setNotificationLog] = useState(() => readStoredJSON(NOTIFICATIONS_STORAGE_KEY, []));
+  const [applications, setApplications] = useState(() => readStudentApplications());
 
   const refreshNotifications = () => {
     setNotificationLog(readStoredJSON(NOTIFICATIONS_STORAGE_KEY, []));
+    setApplications(readStudentApplications());
   };
-
-  useEffect(() => {
-    refreshNotifications();
-  }, []);
 
   const latestNotifications = notificationLog.slice(0, 4);
 
   return (
     <div style={{ padding: "110px 28px", maxWidth: 1100, margin: "0 auto", minHeight: "80vh" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 36 }}>
+      <div className="student-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 36, gap: 18 }}>
         <div>
           <span style={{ color: C.sky, fontSize: 12, fontWeight: 700, letterSpacing: "1.8px", textTransform: "uppercase" }}>Student Portal</span>
           <h1 style={{ fontFamily: "'Merriweather', Georgia, serif", fontSize: 32, color: C.white, marginTop: 8, marginBottom: 4 }}>My Applications</h1>
           <p style={{ color: C.dim, fontSize: 15 }}>Track your research opportunities, upcoming interviews, offers, and status notifications.</p>
         </div>
-        <button className="btn-primary" style={{ background: C.blue, color: "#fff", border: "none", padding: "12px 24px", borderRadius: 4, fontWeight: 600, fontSize: 14, cursor: "pointer", display: "flex", alignItems: "center", gap: 8 }}>
+        <button onClick={() => setPage("opportunities")} className="btn-primary" style={{ background: C.blue, color: "#fff", border: "none", padding: "12px 24px", borderRadius: 4, fontWeight: 600, fontSize: 14, cursor: "pointer", display: "flex", alignItems: "center", gap: 8 }}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           Browse Roles
         </button>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24, marginBottom: 28 }}>
+      <div className="student-stats" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 24, marginBottom: 28 }}>
         {[
-          { label: "Active Applications", count: 4, icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg> },
-          { label: "Interviews Scheduled", count: 1, icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> },
+          { label: "Active Applications", count: applications.length, icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg> },
+          { label: "Interviews Scheduled", count: applications.filter(app => app.status === "Interview").length, icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg> },
           { label: "New Updates", count: latestNotifications.length, icon: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 4h16v16H4z"></path><path d="M22 6l-10 7L2 6"></path></svg> }
         ].map((stat, i) => (
           <div key={i} style={{ background: C.bgMid, border: `1px solid ${C.border}`, borderTop: `3px solid ${C.blue}`, borderRadius: 4, padding: "24px", boxShadow: "0 2px 8px rgba(0,0,0,0.02)" }}>
@@ -1269,7 +1523,7 @@ function StudentDashboard() {
         </div>
         {latestNotifications.length === 0 ? (
           <div style={{ padding: "22px 24px", color: C.dim, fontSize: 13, lineHeight: 1.6 }}>
-            No status notifications yet. For the demo, go to the Professor Dashboard, change an applicant's status, confirm the email preview, and then return here.
+            No status notifications yet. When a faculty reviewer updates an application, the latest status will appear here.
           </div>
         ) : (
           latestNotifications.map(record => (
@@ -1291,7 +1545,7 @@ function StudentDashboard() {
         )}
       </div>
 
-      <div style={{ background: C.bgMid, border: `1px solid ${C.border}`, borderRadius: 4, overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.03)" }}>
+      <div className="student-table-wrap" style={{ background: C.bgMid, border: `1px solid ${C.border}`, borderRadius: 4, overflow: "hidden", boxShadow: "0 2px 12px rgba(0,0,0,0.03)" }}>
         <table style={{ width: "100%", borderCollapse: "collapse" }}>
           <thead>
             <tr style={{ borderBottom: `2px solid ${C.border}`, background: C.bg, textAlign: "left" }}>
@@ -1302,7 +1556,7 @@ function StudentDashboard() {
             </tr>
           </thead>
           <tbody>
-            {mockStudentApplications.map((app, i) => {
+            {applications.map((app, i) => {
               const sc = STATUS_COLORS[app.status] || STATUS_COLORS.New;
               return (
                 <tr
@@ -1310,7 +1564,7 @@ function StudentDashboard() {
                   onMouseEnter={() => setHoveredRow(i)}
                   onMouseLeave={() => setHoveredRow(null)}
                   style={{
-                    borderBottom: i === mockStudentApplications.length - 1 ? "none" : `1px solid ${C.border}`,
+                    borderBottom: i === applications.length - 1 ? "none" : `1px solid ${C.border}`,
                     background: hoveredRow === i ? "rgba(0,51,102,0.02)" : "transparent",
                     transition: "background 0.15s ease",
                     cursor: "pointer"
@@ -1353,7 +1607,7 @@ function AboutPage() {
         <div style={{ maxWidth:820, margin:"0 auto", textAlign:"center" }}>
           <span style={{ color:C.sky, fontSize:12, fontWeight:700, letterSpacing:"1.8px", textTransform:"uppercase" }}>About RECON</span>
           <h1 style={{ fontFamily: "Helvetica, Arial, sans-serif", fontSize:"clamp(2rem,3.5vw,3.1rem)", fontWeight:800, color:C.white, marginTop:12, marginBottom:20, letterSpacing:"-0.5px" }}>Research and Connection</h1>
-          <p style={{ color:C.dimLight, fontSize:17, lineHeight:1.85, maxWidth:660, margin:"0 auto" }}>RECON was founded by students who experienced firsthand how broken the research application process is. We built the platform we wished existed — one that makes research accessible, organized, and fair for everyone.</p>
+          <p style={{ color:C.dimLight, fontSize:17, lineHeight:1.85, maxWidth:660, margin:"0 auto" }}>RECON was founded by students who experienced firsthand how fragmented the research application process can be. We built the platform we wished existed — one that makes research access clearer, more organized, and easier to manage.</p>
         </div>
       </div>
       <div style={{ maxWidth:1240, margin:"0 auto", padding:"64px 28px" }}>
@@ -1367,7 +1621,7 @@ function AboutPage() {
         </div>
         <div style={{ background:"rgba(37,99,235,.08)", border:"1px solid rgba(37,99,235,.2)", borderRadius: 4, padding:40, textAlign:"center", margin:"0 auto 60px", maxWidth:920 }}>
           <h2 style={{ fontFamily: "Helvetica, Arial, sans-serif", fontSize:22, fontWeight:800, color:C.white, marginBottom:12 }}>Built by Students, For Students</h2>
-          <p style={{ color:C.dim, maxWidth:580, margin:"0 auto", lineHeight:1.8 }}>RECON is a student-led initiative. Our team spans multiple universities and disciplines — united by a shared belief that the research pipeline deserves better infrastructure.</p>
+          <p style={{ color:C.dim, maxWidth:580, margin:"0 auto", lineHeight:1.8 }}>RECON is a student-led initiative built around a shared belief that the research pipeline deserves clearer infrastructure for students, faculty, and departments.</p>
         </div>
 
         <div style={{ textAlign:"center" }}>
@@ -1420,11 +1674,11 @@ function FAQPage() {
   const [open, setOpen] = useState(null);
   const faqs = [
     { q:"Is RECON free for students?", a:"Yes. RECON is completely free for students. You can browse opportunities, apply, and track your applications at no cost." },
-    { q:"How do professors get verified on RECON?", a:"Professors are verified by our admin team through institutional email confirmation and department affiliation checks before being approved to post opportunities." },
+    { q:"How do professors get approved to post on RECON?", a:"RECON is designed around an approval workflow where institutional email, department affiliation, and listing details can be reviewed before opportunities are published." },
     { q:"Can I apply to multiple opportunities?", a:"Absolutely. You can apply to as many opportunities as you're genuinely interested in. We encourage quality applications over quantity." },
-    { q:"What happens after I apply?", a:"Your application is sent directly to the professor's RECON dashboard. You'll receive a notification when they review your application or change your status." },
-    { q:"How is RECON different from emailing professors directly?", a:"RECON standardizes the process so professors receive complete, consistent applications. Professors are actively on the platform looking for applicants — not filtering cold emails." },
-    { q:"What schools are currently on RECON?", a:"We currently partner with 14 universities including MIT, Stanford, Harvard, Yale, Johns Hopkins, UCLA, Columbia, and Caltech, with more joining every semester." },
+    { q:"What happens after I apply?", a:"Your application appears in the faculty review dashboard, and status updates are reflected in your student dashboard as the review process moves forward." },
+    { q:"How is RECON different from emailing professors directly?", a:"RECON standardizes the process so faculty receive complete, consistent applications and students can track application updates in one place." },
+    { q:"Can universities adapt RECON across departments?", a:"Yes. RECON is designed as a flexible platform for organizing research listings, applications, and review workflows across different academic departments." },
     { q:"Can graduate students use RECON?", a:"RECON is primarily designed for undergraduate students, but some opportunities are open to graduate students. Each listing specifies eligibility." },
     { q:"How do I list a research opportunity as a professor?", a:"Click 'Partner With RECON' or go to the Professor Dashboard. After verification, you can post opportunities through a simple listing form." },
   ];
@@ -1451,43 +1705,73 @@ function FAQPage() {
 }
 
 // ─── CONTACT PAGE ─────────────────────────────────────────────────────────────
-function ContactPage() {
+function ContactPage({ contactContext }) {
+  const initialRole = contactContext === "partner" ? "University Administrator" : "Student";
+  const [form, setForm] = useState({ name:"", email:"", role:initialRole, subject: contactContext === "partner" ? "Partnership inquiry" : "", message:"" });
+  const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
   const inp = { width:"100%", background:"rgba(0,0,0,.04)", border:`1px solid ${C.border}`, borderRadius: 4, padding:"12px 14px", color:C.white, fontSize:14, outline:"none" };
+  const lbl = { color:C.dim, fontSize:13, display:"block", marginBottom:6 };
+  const update = (key, value) => {
+    setForm(prev => ({ ...prev, [key]: value }));
+    setErrors(prev => ({ ...prev, [key]: "" }));
+  };
+  const validate = () => {
+    const next = {};
+    if (!form.name.trim()) next.name = "Enter your name.";
+    if (!form.email.trim()) next.email = "Enter your email.";
+    else if (!validateEmail(form.email)) next.email = "Enter a valid email address.";
+    if (!form.subject.trim()) next.subject = "Add a subject.";
+    if (!form.message.trim()) next.message = "Add a short message.";
+    setErrors(next);
+    return Object.keys(next).length === 0;
+  };
+  const err = (key) => errors[key] ? <div style={{ color:C.red, fontSize:12, marginTop:6, fontWeight:600 }}>{errors[key]}</div> : null;
+  const submit = () => {
+    if (!validate()) return;
+    setSent(true);
+  };
   return (
     <div style={{ minHeight:"100vh", background:C.bg, paddingTop:80 }}>
       <div style={{ background:C.bgMid, padding:"70px 28px 50px", borderBottom:`1px solid ${C.borderSub}`, textAlign:"center" }}>
         <h1 style={{ fontFamily: "Helvetica, Arial, sans-serif", fontSize:"clamp(2rem,3vw,2.9rem)", fontWeight:800, color:C.white }}>Get in Touch</h1>
-        <p style={{ color:C.dim, fontSize:16, marginTop:12 }}>Whether you're a student, professor, or university administrator — we'd love to hear from you.</p>
+        <p style={{ color:C.dim, fontSize:16, marginTop:12 }}>Whether you're a student, professor, or university administrator, RECON helps start a more organized research application workflow.</p>
       </div>
       <div style={{ maxWidth:660, margin:"60px auto", padding:"0 28px" }}>
         {sent ? (
           <div style={{ textAlign:"center", padding:40, animation:"fadeUp .6s ease both" }}>
             <div style={{ fontSize:56, marginBottom:16 }}></div>
-            <h2 style={{ fontFamily: "Helvetica, Arial, sans-serif", fontSize:26, color:C.white }}>Message Sent!</h2>
-            <p style={{ color:C.dim, marginTop:10 }}>We'll get back to you within 1–2 business days.</p>
+            <h2 style={{ fontFamily: "Helvetica, Arial, sans-serif", fontSize:26, color:C.white }}>Message submitted</h2>
+            <p style={{ color:C.dim, marginTop:10 }}>Thank you for sharing your inquiry with RECON.</p>
           </div>
         ) : (
-          <div style={{ background:C.bgCard, border:`1px solid ${C.border}`, borderRadius: 4, padding:38 }}>
-            <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:16, marginBottom:16 }}>
-              <div><label style={{ color:C.dim, fontSize:13, display:"block", marginBottom:6 }}>Name</label><input placeholder="Your name" style={inp}/></div>
-              <div><label style={{ color:C.dim, fontSize:13, display:"block", marginBottom:6 }}>Email</label><input placeholder="you@email.com" style={inp}/></div>
+          <div className="contact-card" style={{ background:C.bgCard, border:`1px solid ${C.border}`, borderRadius: 4, padding:38 }}>
+            {contactContext === "partner" && (
+              <div style={{ background:"rgba(0,51,102,.06)", border:`1px solid rgba(0,51,102,.14)`, borderRadius:8, padding:"14px 16px", color:C.dimLight, fontSize:13, lineHeight:1.6, marginBottom:18 }}>
+                Share a few details about your department, research program, or campus pilot goals. The RECON team will follow up with next steps.
+              </div>
+            )}
+            <div className="form-grid" style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:16, marginBottom:16 }}>
+              <div><label style={lbl}>Name</label><input placeholder="Your name" value={form.name} onChange={e=>update("name", e.target.value)} style={{ ...inp, borderColor: errors.name ? C.red : C.border }}/>{err("name")}</div>
+              <div><label style={lbl}>Email</label><input placeholder="you@email.com" value={form.email} onChange={e=>update("email", e.target.value)} style={{ ...inp, borderColor: errors.email ? C.red : C.border }}/>{err("email")}</div>
             </div>
             <div style={{ marginBottom:16 }}>
-              <label style={{ color:C.dim, fontSize:13, display:"block", marginBottom:6 }}>Role</label>
-              <select style={{ ...inp, cursor:"pointer" }}>
+              <label style={lbl}>Role</label>
+              <select value={form.role} onChange={e=>update("role", e.target.value)} style={{ ...inp, cursor:"pointer" }}>
                 {["Student","Professor / Researcher","University Administrator","Other"].map(r=><option key={r}>{r}</option>)}
               </select>
             </div>
             <div style={{ marginBottom:16 }}>
-              <label style={{ color:C.dim, fontSize:13, display:"block", marginBottom:6 }}>Subject</label>
-              <input placeholder="What's this about?" style={inp}/>
+              <label style={lbl}>Subject</label>
+              <input placeholder="What's this about?" value={form.subject} onChange={e=>update("subject", e.target.value)} style={{ ...inp, borderColor: errors.subject ? C.red : C.border }}/>
+              {err("subject")}
             </div>
             <div style={{ marginBottom:28 }}>
-              <label style={{ color:C.dim, fontSize:13, display:"block", marginBottom:6 }}>Message</label>
-              <textarea rows={5} placeholder="Tell us how we can help…" style={{ ...inp, resize:"vertical" }}/>
+              <label style={lbl}>Message</label>
+              <textarea rows={5} placeholder="Tell us how we can help…" value={form.message} onChange={e=>update("message", e.target.value)} style={{ ...inp, resize:"vertical", borderColor: errors.message ? C.red : C.border }}/>
+              {err("message")}
             </div>
-            <button className="btn-primary" onClick={()=>setSent(true)}
+            <button className="btn-primary" onClick={submit}
               style={{ width:"100%", background:C.blue, color:"#fff", border:"none", borderRadius: 4, padding:"14px", fontSize:15, fontWeight:700, cursor:"pointer", boxShadow:"0 4px 20px rgba(37,99,235,.4)" }}>
               Send Message →
             </button>
@@ -1499,19 +1783,19 @@ function ContactPage() {
 }
 
 // ─── CTA + FOOTER ─────────────────────────────────────────────────────────────
-function CTA({ setPage }) {
+function CTA({ setPage, onPartner }) {
   return (
     <section style={{ padding:"110px 28px", background:`linear-gradient(135deg,rgba(37,99,235,.14) 0%,transparent 50%,rgba(56,189,248,.07) 100%), ${C.bgMid}`, textAlign:"center", position:"relative", overflow:"hidden" }}>
       <div style={{ position:"absolute", top:"50%", left:"50%", transform:"translate(-50%,-50%)", width:600, height:400, background:"radial-gradient(ellipse, rgba(37,99,235,.12) 0%, transparent 70%)", pointerEvents:"none" }}/>
       <div style={{ maxWidth:660, margin:"0 auto", position:"relative" }}>
         <h2 style={{ fontFamily: "Helvetica, Arial, sans-serif", fontSize:"clamp(2rem,3vw,2.9rem)", fontWeight:800, color:C.white, letterSpacing:"-0.5px", marginBottom:18 }}>Ready to find your research home?</h2>
-        <p style={{ color:C.dimLight, fontSize:16, lineHeight:1.75, marginBottom:36 }}>Join hundreds of students who've already discovered research opportunities through RECON. No cold emails required.</p>
+        <p style={{ color:C.dimLight, fontSize:16, lineHeight:1.75, marginBottom:36 }}>Explore a cleaner way for students and faculty to connect around research opportunities. No cold emails required.</p>
         <div style={{ display:"flex", gap:14, justifyContent:"center", flexWrap:"wrap" }}>
           <button className="btn-primary" onClick={()=>setPage("opportunities")}
             style={{ background:C.blue, color:"#fff", border:"none", borderRadius: 4, padding:"14px 32px", fontSize:15, fontWeight:700, cursor:"pointer", boxShadow:"0 6px 28px rgba(37,99,235,.5)" }}>
             Browse Opportunities →
           </button>
-          <button className="btn-ghost"
+          <button className="btn-ghost" onClick={onPartner}
             style={{ background:"rgba(0,0,0,.06)", color:C.dimLight, border:`1px solid ${C.borderSub}`, borderRadius: 4, padding:"14px 32px", fontSize:15, fontWeight:600, cursor:"pointer" }}>
             Partner With RECON
           </button>
@@ -1525,24 +1809,24 @@ function Footer({ setPage }) {
   return (
     <footer style={{ background:C.bg, borderTop:`1px solid ${C.borderSub}`, padding:"52px 28px 36px" }}>
       <div style={{ maxWidth:1100, margin:"0 auto" }}>
-        <div style={{ display:"grid", gridTemplateColumns:"2fr 1fr 1fr 1fr", gap:44, marginBottom:44 }}>
+        <div className="footer-grid" style={{ display:"grid", gridTemplateColumns:"2fr 1fr 1fr 1fr", gap:44, marginBottom:44 }}>
           <div>
             <Logo onClick={() => setPage("home")} />
             <p style={{ color:C.dim, fontSize:13, lineHeight:1.75, maxWidth:260, marginTop:16 }}>Research and Connection — making undergraduate research accessible for everyone.</p>
           </div>
           {[
-            { title:"Platform",  items:["Opportunities","Apply","Dashboard","About"] },
-            { title:"Support",   items:["FAQ","Contact","Partners","Privacy Policy"] },
-            { title:"Fields",    items:["Neuroscience","AI","Biomedical","Public Health","Economics"] },
+            { title:"Platform",  items:[["Opportunities","opportunities"],["Dashboard","student"],["About","about"]] },
+            { title:"Support",   items:[["FAQ","faq"],["Contact","contact"]] },
+            { title:"Explore",    items:[["Research Fields","opportunities"],["Student Applications","student"],["Faculty Review","dashboard"]] },
           ].map(col => (
             <div key={col.title}>
               <div style={{ color:C.white, fontWeight:700, fontSize:14, marginBottom:16 }}>{col.title}</div>
-              {col.items.map(l => <div key={l} onClick={()=>setPage(l.split(" ")[0].toLowerCase())} style={{ color:C.dim, fontSize:13, marginBottom:9, cursor:"pointer" }}>{l}</div>)}
+              {col.items.map(([label, target]) => <div key={label} onClick={()=>setPage(target)} style={{ color:C.dim, fontSize:13, marginBottom:9, cursor:"pointer" }}>{label}</div>)}
             </div>
           ))}
         </div>
         <div style={{ borderTop:`1px solid ${C.borderSub}`, paddingTop:22, display:"flex", justifyContent:"space-between", alignItems:"center", flexWrap:"wrap", gap:12 }}>
-          <div style={{ color:C.dim, fontSize:13 }}> 2025 RECON — Research and Connection. All rights reserved.</div>
+          <div style={{ color:C.dim, fontSize:13 }}>2026 RECON — Research and Connection. All rights reserved.</div>
           <div style={{ color:C.dim, fontSize:13 }}>Built by students, for students.</div>
         </div>
       </div>
@@ -1551,11 +1835,12 @@ function Footer({ setPage }) {
 }
 
 // ─── HOME ─────────────────────────────────────────────────────────────────────
-function HomePage({ setPage }) {
+function HomePage({ setPage, setSelectedOpp, onPartner }) {
   return (
     <>
-      <Hero setPage={setPage} />
+      <Hero setPage={setPage} onPartner={onPartner} />
       <ProblemSection />
+      <UniversityValueSection />
       <HowItWorks />
       <Benefits />
       <FeaturedFields />
@@ -1573,12 +1858,12 @@ function HomePage({ setPage }) {
           </div>
           <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(320px,1fr))", gap:20 }}>
             {mockOpportunities.slice(0,4).map(opp => (
-              <OpportunityCard key={opp.id} opp={opp} onClick={()=>setPage("opportunities")} />
+              <OpportunityCard key={opp.id} opp={opp} onClick={()=>{ setSelectedOpp(opp); setPage("opportunity"); }} />
             ))}
           </div>
         </div>
       </div>
-      <CTA setPage={setPage} />
+      <CTA setPage={setPage} onPartner={onPartner} />
     </>
   );
 }
@@ -1611,7 +1896,7 @@ function MockAuthModal({ onClose, onLogin }) {
         <h2 style={{ fontFamily:"Helvetica, Arial, sans-serif", fontSize:22, fontWeight:700, color:C.navy, marginBottom:8 }}>Sign in to RECON</h2>
         <p style={{ color:C.dim, fontSize:14, marginBottom:28 }}>Access your dashboard to apply for or manage research opportunities.</p>
         
-        <button onClick={() => onLogin({ name: "Demo User", email: "demo@example.com" })}
+        <button onClick={() => onLogin({ name: "RECON User", email: "user@research.edu" })}
           style={{ width:"100%", padding:"12px", background:"#fff", border:`1px solid ${C.border}`, borderRadius:4, display:"flex", alignItems:"center", justifyContent:"center", gap:12, cursor:"pointer", fontSize:14, fontWeight:600, color:C.dimLight, boxShadow:"0 1px 2px rgba(0,0,0,0.05)" }} className="opp-card">
           <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google" style={{ width:18, height:18 }} />
           Sign in with Google
@@ -1658,19 +1943,15 @@ function RoleSelectionModal({ onSelectRole }) {
 export default function App() {
   const [page, setPage] = useState("home");
   const [selectedOpp, setSelectedOpp] = useState(null);
+  const [contactContext, setContactContext] = useState("");
 
   // Authentication State
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(() => readStoredJSON("recon_user", null));
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [showRoleModal, setShowRoleModal] = useState(false);
 
-  // Load session from local storage on mount
-  useEffect(() => {
-    const savedUser = localStorage.getItem("recon_user");
-    if (savedUser) setUser(JSON.parse(savedUser));
-  }, []);
-
   const changePage = (p) => {
+    if (p !== "contact") setContactContext("");
     // Protected routes
     if ((p === "dashboard" || p === "student") && !user) {
       setShowAuthModal(true);
@@ -1711,6 +1992,12 @@ export default function App() {
     changePage("home");
   };
 
+  const handlePartnerContact = () => {
+    setContactContext("partner");
+    writeStoredJSON(CONTACT_CONTEXT_STORAGE_KEY, "partner");
+    changePage("contact");
+  };
+
   return (
     <div style={{ background:C.bg, minHeight:"100vh" }}>
       <style>{GLOBAL_CSS}</style>
@@ -1719,18 +2006,17 @@ export default function App() {
       {showAuthModal && <MockAuthModal onClose={() => setShowAuthModal(false)} onLogin={handleLogin} />}
       {showRoleModal && <RoleSelectionModal onSelectRole={handleSelectRole} />}
 
-      {page==="home"        && <HomePage        setPage={changePage} />}
+      {page==="home"        && <HomePage        setPage={changePage} setSelectedOpp={setSelectedOpp} onPartner={handlePartnerContact} />}
       {page==="opportunities"&& <OpportunitiesPage setPage={changePage} setSelectedOpp={setSelectedOpp} />}
       {page==="opportunity" && <OpportunityDetailPage opp={selectedOpp} setPage={changePage} />}
-      {page==="apply"       && <ApplicationForm setPage={changePage} />}
-      {page==="student"     && <StudentDashboard  />}
+      {page==="apply"       && <ApplicationForm setPage={changePage} opp={selectedOpp} />}
+      {page==="student"     && <StudentDashboard setPage={changePage} />}
       {page==="dashboard"   && <ProfessorDashboard />}
-      {page==="admin"       && <AdminDashboard  />}
       {page==="about"       && <AboutPage />}
       {page==="faq"         && <FAQPage />}
-      {page==="contact"     && <ContactPage />}
+      {page==="contact"     && <ContactPage contactContext={contactContext} />}
 
-      {!["dashboard","admin","student"].includes(page) && <Footer setPage={changePage} />}
+      {!["dashboard","student"].includes(page) && <Footer setPage={changePage} />}
       <ScrollTop />
     </div>
   );
